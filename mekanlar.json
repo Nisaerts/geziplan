@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "ad": "Kaleiçi Tarihi Sokaklar",
+    "kategori": "Tarihi",
+    "ucret": 0,
+    "sure": 2,
+    "sehir": "Antalya",
+    "oneren": "Sistem"
+  },
+  {
+    "id": 2,
+    "ad": "Düden Şelalesi",
+    "kategori": "Doğa",
+    "ucret": 50,
+    "sure": 1.5,
+    "sehir": "Antalya",
+    "oneren": "Sistem"
+  },
+  {
+    "id": 3,
+    "ad": "Antalya Arkeoloji Müzesi",
+    "kategori": "Müze",
+    "ucret": 200,
+    "sure": 2.5,
+    "sehir": "Antalya",
+    "oneren": "Sistem"
+  },
+  {
+    "id": 4,
+    "ad": "Konyaaltı Sahil Yürüyüşü",
+    "kategori": "Sahil",
+    "ucret": 0,
+    "sure": 2,
+    "sehir": "Antalya",
+    "oneren": "Sistem"
+  },
+  {
+    "id": 5,
+    "ad": "Salda Gölü Beyaz Adalar",
+    "kategori": "Doğa",
+    "ucret": 60,
+    "sure": 3,
+    "sehir": "Burdur",
+    "oneren": "Sistem"
+  },
+  {
+    "id": 6,
+    "ad": "Sagalassos Antik Kenti",
+    "kategori": "Tarihi",
+    "ucret": 150,
+    "sure": 3,
+    "sehir": "Burdur",
+    "oneren": "Sistem"
+  }
+]

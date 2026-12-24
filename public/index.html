@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="81 il için interaktif seyahat, süre ve bütçe planlama panosu.">
+    <title>GeziPlan — Kişisel Seyahat Panosu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div class="uygulama-cerceve">
+
+        <!-- Üst Navigasyon -->
+        <header class="ust-nav">
+            <div class="logo-alan">
+                <span class="logo-kare">GP</span>
+                <h1>GEZİPLAN</h1>
+            </div>
+
+            <nav>
+                <button type="button" id="menuBtn">Menü</button>
+                <ul id="menu">
+                    <li><a href="#pano-ust" class="aktif-link">Özet Pano</a></li>
+                    <li><a href="#durak-havuzu">Şehir Rehberi</a></li>
+                    <li><a href="#cizelge-bolumu">Gezi Çizelgesi</a></li>
+                    <li><button type="button" id="temaBtn" class="yuvarlak-ikon-btn" title="Gece / Gündüz Modu">◐</button></li>
+                </ul>
+            </nav>
+
+            <a href="#yeni-durak-bolumu" class="pembe-cta-btn">+ Yeni Durak Ekle</a>
+        </header>
+
+        <main>
+            <!-- ÜST 3'LÜ KART SIRASI -->
+            <section id="pano-ust" class="bento-ust-izgara">
+
+                <!-- 1. Sol Üst: Geçişli Fotoğraflı Türkiye Rotam Kartı -->
+                <article class="bento-kart profil-kart">
+                    <div class="profil-ust">
+                        <span class="cam-rozet">Gezgin Defteri</span>
+                        <label class="limit-mini">
+                            Bütçe: <input type="number" id="butceLimiti" value="600" min="0"> ₺
+                        </label>
+                    </div>
+                    <div class="profil-alt">
+                        <h2>TÜRKİYE ROTAM</h2>
+                        <p><strong id="ozetAdet">0</strong> Durak Seçildi • <span id="butceDurum">Bütçe Uygun</span></p>
+                    </div>
+                </article>
+
+                <!-- 2. Orta Üst: İnteraktif Sezon Planlaması -->
+                <article class="bento-kart takvim-kart">
+                    <div class="kart-baslik">
+                        <span>Sezon Planlaması</span>
+                        <span class="yil-etiket">2026</span>
+                    </div>
+                    <div class="ay-basliklar" id="aySecici">
+                        <button type="button" class="ay-btn aktif-ay" data-ay="May">May</button>
+                        <button type="button" class="ay-btn" data-ay="Haz">Haz</button>
+                        <button type="button" class="ay-btn" data-ay="Tem">Tem</button>
+                        <button type="button" class="ay-btn" data-ay="Ağu">Ağu</button>
+                        <button type="button" class="ay-btn" data-ay="Eyl">Eyl</button>
+                        <button type="button" class="ay-btn" data-ay="Eki">Eki</button>
+                    </div>
+                    <div class="takvim-izgara" id="sezonIzgara">
+                        <div class="takvim-cubuk cubuk-1">
+                            <strong>Henüz rota seçilmedi (Soldan durak ekleyin)</strong>
+                            <small>01 - 02 May</small>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. Sağ Üst: İnteraktif Seçili Durak & Hızlı Filtre Kartı -->
+                <article class="bento-kart detay-kart">
+                    <div class="kart-baslik">
+                        <div>
+                            <h2 id="seciliBaslik">GALATA & KARAKÖY, İSTANBUL</h2>
+                            <p class="alt-bilgi" id="seciliAltBilgi">Tarihi • 2.5 saat • Ücretsiz</p>
+                        </div>
+                        <button type="button" id="seciliHaritaGitBtn" class="yuvarlak-ok" title="Haritada Göster">↗</button>
+                    </div>
+
+                    <div class="etiket-sirasi" id="hizliEtiketler">
+                        <button type="button" class="hap-etiket aktif-etiket" data-kat="Hepsi">Tümü</button>
+                        <button type="button" class="hap-etiket" data-kat="Tarihi">Tarihi</button>
+                        <button type="button" class="hap-etiket" data-kat="Müze">Müze</button>
+                        <button type="button" class="hap-etiket" data-kat="Doğa">Doğa</button>
+                        <button type="button" class="hap-etiket" data-kat="Sahil">Sahil</button>
+                    </div>
+
+                    <div class="mini-onizleme-kutu">
+                        <div class="mini-not">
+                            <strong>Toplam Hesap</strong>
+                            <p><span id="ozetTutar">0</span> ₺ • <span id="ozetSure">0</span> saat</p>
+                        </div>
+                        <div class="mini-not vurgu-not">
+                            <strong>Kayıtlı Şehir</strong>
+                            <p id="sehirSayisiYazi">81 İl Rehberi</p>
+                        </div>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- ALT 2'Lİ KART SIRASI -->
+            <section class="bento-alt-izgara">
+
+                <!-- 4. Sol Alt: 81 İl Şehir ve Durak Rehberi -->
+                <article id="durak-havuzu" class="bento-kart">
+                    <div class="kart-baslik">
+                        <h2>Şehir & Durak Rehberi</h2>
+                        <div class="filtre-mini">
+                            <input type="text" id="aramaKutusu" placeholder="İstanbul, İzmir, Trabzon...">
+                            <select id="kategoriFiltre">
+                                <option value="Hepsi">Tüm Türler</option>
+                                <option value="Tarihi">Tarihi</option>
+                                <option value="Doğa">Doğa</option>
+                                <option value="Müze">Müze</option>
+                                <option value="Sahil">Sahil</option>
+                            </select>
+                            <label><input type="checkbox" id="sadeceUcretsiz"> Ücretsiz</label>
+                        </div>
+                    </div>
+
+                    <div id="mekanListesi" class="durak-kart-listesi"></div>
+                </article>
+
+                <!-- 5. Sağ Alt: Büyük İstatistikler + Canlı Harita -->
+                <article class="bento-kart harita-kart">
+                    <div class="kart-baslik">
+                        <h2>Harita: <span id="haritaBaslik">Türkiye Geneli</span></h2>
+                        <span class="hap-etiket">Canlı Konum</span>
+                    </div>
+
+                    <div class="harita-ic-duzen">
+                        <div class="istatistik-sutun">
+                            <div class="stat-blok">
+                                <strong id="statSure">0</strong>
+                                <span>Toplam Saat</span>
+                            </div>
+                            <div class="stat-blok">
+                                <strong id="statDurak">0</strong>
+                                <span>Seçilen Durak</span>
+                            </div>
+                            <div class="stat-blok">
+                                <strong id="statUcret">0 ₺</strong>
+                                <span>Giriş Tutarı</span>
+                            </div>
+                        </div>
+
+                        <figure class="harita-frame-kutu">
+                            <iframe
+                                id="haritaFrame"
+                                src="https://maps.google.com/maps?q=Turkiye&t=&z=5&ie=UTF8&iwloc=&output=embed"
+                                title="Bölge Haritası">
+                            </iframe>
+                            <figcaption>Durak yanındaki "Harita" butonuyla şehre odaklanın</figcaption>
+                        </figure>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- GÜNLÜK GEZİ ÇİZELGESİ (TABLO) VE YENİ DURAK EKLEME FORMU -->
+            <section class="bento-alt-izgara">
+                <article id="cizelge-bolumu" class="bento-kart">
+                    <div class="kart-baslik">
+                        <h2>Günlük Gezi Çizelgem</h2>
+                        <button type="button" id="rotayiTemizleBtn" class="sil-btn">Listeyi Temizle</button>
+                    </div>
+
+                    <table>
+                        <caption>Planlanan durakların gün, süre ve giriş maliyeti tablosu</caption>
+                        <thead>
+                            <tr>
+                                <th>Gün</th>
+                                <th>Durak</th>
+                                <th>Şehir</th>
+                                <th>Süre</th>
+                                <th>Ücret</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rotaTabloGovde">
+                            <tr>
+                                <td colspan="6">Henüz çizelgeye durak eklemediniz.</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3"><strong>GENEL TOPLAM</strong></td>
+                                <td id="tabloToplamSure"><strong>0 saat</strong></td>
+                                <td id="tabloToplamUcret"><strong>0 ₺</strong></td>
+                                <td>-</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </article>
+
+                <article id="yeni-durak-bolumu" class="bento-kart">
+                    <h2>Veritabanına Yeni Durak Ekle</h2>
+                    <form id="mekanFormu">
+                        <fieldset>
+                            <legend>Yeni Rota Kaydı</legend>
+
+                            <div class="form-iki">
+                                <div>
+                                    <label for="mekanAd">Durak Adı (Zorunlu):</label>
+                                    <input type="text" id="mekanAd" placeholder="Örn: Yedigöller" required>
+                                </div>
+                                <div>
+                                    <label for="mekanSehir">Şehir (Zorunlu):</label>
+                                    <input type="text" id="mekanSehir" placeholder="Örn: Bolu" required>
+                                </div>
+                            </div>
+
+                            <div class="form-uc">
+                                <div>
+                                    <label for="mekanKategori">Kategori:</label>
+                                    <select id="mekanKategori">
+                                        <option value="Tarihi">Tarihi</option>
+                                        <option value="Doğa">Doğa</option>
+                                        <option value="Müze">Müze</option>
+                                        <option value="Sahil">Sahil</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="mekanUcret">Ücret (₺):</label>
+                                    <input type="number" id="mekanUcret" value="0" min="0" required>
+                                </div>
+                                <div>
+                                    <label for="mekanSure">Süre (Saat):</label>
+                                    <input type="number" id="mekanSure" value="2" min="0.5" max="12" step="0.5" required>
+                                </div>
+                            </div>
+
+                            <div class="radio-grup">
+                                <span>Ulaşım:</span>
+                                <label><input type="radio" name="ulasim" value="Toplu Taşıma" checked> Toplu Taşıma</label>
+                                <label><input type="radio" name="ulasim" value="Özel Araç"> Özel Araç</label>
+                                <label><input type="radio" name="ulasim" value="Yürüyüş"> Yürüyüş</label>
+                            </div>
+
+                            <label for="onerenKisi">Ekleyen Kişi:</label>
+                            <input type="text" id="onerenKisi" placeholder="Adınız (İsteğe bağlı)">
+
+                            <p id="formMesaj"></p>
+                            <button type="submit" class="pembe-cta-btn tam-genislik">Kaydı Veritabanına Gönder</button>
+                        </fieldset>
+                    </form>
+                </article>
+            </section>
+
+            <!-- EN ALTTAKİ YOUTUBE VİDEOSU -->
+            <aside class="bento-kart" style="margin-top: 16px;">
+                <details open>
+                    <summary>Türkiye Tanıtım Videosu ve Kullanım Notu</summary>
+                    <div class="video-kapsayici">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/_jjIKMl90iM"
+                            title="Türkiye Tanıtım Videosu"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </details>
+            </aside>
+        </main>
+
+        <footer>
+            <small>GeziPlan • Web Tasarımı ve Programlama Dönem Projesi (2026)</small>
+        </footer>
+
+    </div>
+
+    <!-- SAĞ ALT KÖŞE KEDİ MASKOTU ("Gezgin Tekir") -->
+    <div class="kedi-kose" id="kediKutu" title="Bana tıkla!">
+        <div class="kedi-balon" id="kediMesaj">Miyav! Bugün hangi şehri geziyoruz?</div>
+        <svg class="kedi-cizim" viewBox="0 0 120 110" width="76" height="70" aria-label="Gezgin Kedi Maskotu">
+            <polygon points="22,48 32,12 52,38" fill="#334155"/>
+            <polygon points="98,48 88,12 68,38" fill="#334155"/>
+            <polygon points="28,44 34,20 47,38" fill="#f3c6f1"/>
+            <polygon points="92,44 86,20 73,38" fill="#f3c6f1"/>
+            <ellipse cx="60" cy="64" rx="42" ry="34" fill="#334155"/>
+            <circle cx="45" cy="58" r="6" fill="#ffffff"/>
+            <circle cx="75" cy="58" r="6" fill="#ffffff"/>
+            <circle cx="46" cy="58" r="3" fill="#0f172a"/>
+            <circle cx="76" cy="58" r="3" fill="#0f172a"/>
+            <polygon points="56,67 64,67 60,72" fill="#f472b6"/>
+            <path d="M52,75 Q60,81 60,72 Q60,81 68,75" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <line x1="14" y1="64" x2="34" y2="66" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="14" y1="72" x2="34" y2="71" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="86" y1="66" x2="106" y2="64" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="86" y1="71" x2="106" y2="72" stroke="#94a3b8" stroke-width="2"/>
+            <path d="M32,90 Q60,102 88,90" stroke="#f3c6f1" stroke-width="7" fill="none" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+</body>
+</html>
